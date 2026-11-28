@@ -29,7 +29,7 @@ To use `attw` outside any project, install it globally:
 npm i -g @systemfsoftware/arethetypeswrong-cli
 ```
 
-`attw` requires Node >= 24 and ships no runtime dependencies.
+`attw` requires Node 22.12 or later, Node 24.x, or Node 26 and later, and ships no runtime dependencies.
 
 ### Nix
 

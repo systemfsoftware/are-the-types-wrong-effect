@@ -56,7 +56,7 @@
           packages = [
             dprint.packages.${pkgs.stdenv.hostPlatform.system}.default
             self.packages.${pkgs.stdenv.hostPlatform.system}.comment-checker-bwrap
-            pkgs.nodejs_24
+            pkgs.nodejs_26
             pkgs.deno
             pkgs.process-compose
           ];

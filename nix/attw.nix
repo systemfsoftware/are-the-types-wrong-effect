@@ -9,7 +9,7 @@
 {
   lib,
   stdenvNoCC,
-  nodejs_24,
+  nodejs_26,
   pnpm_11,
   importPnpmLock,
   iplConfigHook,
@@ -54,7 +54,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [
-    nodejs_24
+    nodejs_26
     pnpm_11
     iplConfigHook
     makeWrapper
@@ -75,9 +75,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     # `attw` is Node executing a script; `env node` would silently depend on the
     # caller's PATH, so the interpreter is pinned to this build's Node. `--pack`
     # also shells out to `npm pack`, and npm ships with that same Node.
-    makeWrapper ${nodejs_24}/bin/node "$out/bin/attw" \
+    makeWrapper ${nodejs_26}/bin/node "$out/bin/attw" \
       --add-flags "$out/lib/attw/main.mjs" \
-      --prefix PATH : ${lib.makeBinPath [ nodejs_24 ]}
+      --prefix PATH : ${lib.makeBinPath [ nodejs_26 ]}
 
     runHook postInstall
   '';

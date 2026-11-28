@@ -86,7 +86,7 @@
     "vitest": "catalog:"
   },
   "engines": {
-    "node": ">=24"
+    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
   },
   "inlinedDependencies": {
     "@systemfsoftware/effect-cell-types": "10.1.0"
