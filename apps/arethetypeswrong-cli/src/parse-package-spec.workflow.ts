@@ -9,37 +9,47 @@ const PackageSpecDecisionTypeId: unique symbol = Symbol.for(
 )
 type PackageSpecDecisionTypeId = typeof PackageSpecDecisionTypeId
 
-export class InvalidPackageName extends S.TaggedError<InvalidPackageName>()('InvalidPackageName', {
-  name: S.String,
-}) {
+export class InvalidPackageName
+  extends S.TaggedError<InvalidPackageName, { readonly brand: unique symbol }>()('InvalidPackageName', {
+    target: S.String,
+  })
+{
   readonly [PackageSpecDecisionTypeId] = PackageSpecDecisionTypeId
 }
 
-export class MalformedScope extends S.TaggedError<MalformedScope>()('MalformedScope', { target: S.String }) {
+export class MalformedScope
+  extends S.TaggedError<MalformedScope, { readonly brand: unique symbol }>()('MalformedScope', { target: S.String })
+{
   readonly [PackageSpecDecisionTypeId] = PackageSpecDecisionTypeId
 }
 
-export class IllFormedUnicode extends S.TaggedError<IllFormedUnicode>()('IllFormedUnicode', { target: S.String }) {
+export class IllFormedUnicode
+  extends S.TaggedError<IllFormedUnicode, { readonly brand: unique symbol }>()('IllFormedUnicode', { target: S.String })
+{
   readonly [PackageSpecDecisionTypeId] = PackageSpecDecisionTypeId
 }
 
 export type PackageSpecRefusal = InvalidPackageName | MalformedScope | IllFormedUnicode
 
-export class PackageSpecParsed extends S.TaggedClass<PackageSpecParsed>()('PackageSpecParsed', {
-  spec: ParsedPackageSpecSchema,
-}) {
+export class PackageSpecParsed
+  extends S.TaggedClass<PackageSpecParsed, { readonly brand: unique symbol }>()('PackageSpecParsed', {
+    spec: ParsedPackageSpecSchema,
+  })
+{
   readonly [PackageSpecDecisionTypeId] = PackageSpecDecisionTypeId
 }
 
 export type PackageSpecDecision = PackageSpecParsed
 
-export class ParsePackageSpecCommand extends S.TaggedClass<ParsePackageSpecCommand>()('ParsePackageSpecCommand', {
-  target: S.String,
-  wellFormed: S.Boolean,
-  scopeShape: S.Literals(['unscoped', 'scoped', 'malformed']),
-  nameErrors: S.Array(S.String),
-  versionShape: S.Literals(['none', 'exact', 'range', 'tag']),
-}) {
+export class ParsePackageSpecCommand
+  extends S.TaggedClass<ParsePackageSpecCommand, { readonly brand: unique symbol }>()('ParsePackageSpecCommand', {
+    target: S.String,
+    wellFormed: S.Boolean,
+    scopeShape: S.Literals(['unscoped', 'scoped', 'malformed']),
+    nameErrors: S.Array(S.String),
+    versionShape: S.Literals(['none', 'exact', 'range', 'tag']),
+  })
+{
   static readonly [Workflow.InstrumentationBrand] = {} as const
 }
 
@@ -70,7 +80,7 @@ const refusalsIn = (command: ParsePackageSpecCommand): ReadonlyArray<PackageSpec
     Match.orElse((): ReadonlyArray<PackageSpecRefusal> => []),
   )
   const name = Match.value(command.nameErrors.length > 0).pipe(
-    Match.when(true, (): ReadonlyArray<PackageSpecRefusal> => [new InvalidPackageName({ name: command.target })]),
+    Match.when(true, (): ReadonlyArray<PackageSpecRefusal> => [new InvalidPackageName({ target: command.target })]),
     Match.when(false, (): ReadonlyArray<PackageSpecRefusal> => []),
     Match.exhaustive,
   )

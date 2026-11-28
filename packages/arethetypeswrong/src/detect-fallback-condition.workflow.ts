@@ -8,42 +8,54 @@ const FallbackConditionDecisionTypeId: unique symbol = Symbol.for(
 )
 type FallbackConditionDecisionTypeId = typeof FallbackConditionDecisionTypeId
 
-export class ResolutionTracesUnavailable extends S.TaggedClass<ResolutionTracesUnavailable>()(
-  'ResolutionTracesUnavailable',
-  {},
-) {}
+export class ResolutionTracesUnavailable
+  extends S.TaggedClass<ResolutionTracesUnavailable, { readonly brand: unique symbol }>()(
+    'ResolutionTracesUnavailable',
+    {},
+  )
+{}
 
-export class ResolutionTracesCollected extends S.TaggedClass<ResolutionTracesCollected>()(
-  'ResolutionTracesCollected',
-  { lines: S.Array(S.String) },
-) {}
+export class ResolutionTracesCollected
+  extends S.TaggedClass<ResolutionTracesCollected, { readonly brand: unique symbol }>()(
+    'ResolutionTracesCollected',
+    { lines: S.Array(S.String) },
+  )
+{}
 
-export class DetectFallbackConditionCommand extends S.Class<DetectFallbackConditionCommand>(
-  'DetectFallbackConditionCommand',
-)({
-  observation: S.Union([ResolutionTracesUnavailable, ResolutionTracesCollected]),
-}) {
+export class DetectFallbackConditionCommand
+  extends S.Class<DetectFallbackConditionCommand, { readonly brand: unique symbol }>(
+    'DetectFallbackConditionCommand',
+  )({
+    observation: S.Union([ResolutionTracesUnavailable, ResolutionTracesCollected]),
+  })
+{
   static readonly [Workflow.InstrumentationBrand] = {} as const
 }
 
-export class FallbackConditionDetected extends S.TaggedClass<FallbackConditionDetected>()(
-  'FallbackConditionDetected',
-  {},
-) {
+export class FallbackConditionDetected
+  extends S.TaggedClass<FallbackConditionDetected, { readonly brand: unique symbol }>()(
+    'FallbackConditionDetected',
+    {},
+  )
+{
   readonly [FallbackConditionDecisionTypeId] = FallbackConditionDecisionTypeId
 }
 
-export class FallbackConditionAbsent extends S.TaggedClass<FallbackConditionAbsent>()(
-  'FallbackConditionAbsent',
-  {},
-) {
+export class FallbackConditionAbsent
+  extends S.TaggedClass<FallbackConditionAbsent, { readonly brand: unique symbol }>()(
+    'FallbackConditionAbsent',
+    {},
+  )
+{
   readonly [FallbackConditionDecisionTypeId] = FallbackConditionDecisionTypeId
 }
 
-export class ResolutionTraceUnavailable extends S.TaggedError<ResolutionTraceUnavailable>()(
-  'ResolutionTraceUnavailable',
-  {},
-) {
+export class ResolutionTraceUnavailable
+  extends S.TaggedError<ResolutionTraceUnavailable, { readonly brand: unique symbol }>()(
+    'ResolutionTraceUnavailable',
+    {},
+  )
+{
   readonly [FallbackConditionDecisionTypeId] = FallbackConditionDecisionTypeId
 }
 

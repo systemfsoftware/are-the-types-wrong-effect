@@ -45,9 +45,11 @@ export type MachineEnvelope = S.Schema.Type<typeof MachineEnvelopeSchema>
 export type OkEnvelope = S.Schema.Type<typeof OkEnvelopeSchema>
 export type MaskedProblem = S.Schema.Type<typeof MaskedProblemSchema>
 
-export class EnvelopeDocumentCommand extends S.Class<EnvelopeDocumentCommand>('EnvelopeDocumentCommand')({
-  value: S.Unknown,
-}) {
+export class EnvelopeDocumentCommand
+  extends S.Class<EnvelopeDocumentCommand, { readonly brand: unique symbol }>('EnvelopeDocumentCommand')({
+    value: S.Unknown,
+  })
+{
   static readonly [Workflow.InstrumentationBrand] = {} as const
 }
 
@@ -56,21 +58,27 @@ const EnvelopeDocumentDecisionTypeId: unique symbol = Symbol.for(
 )
 type EnvelopeDocumentDecisionTypeId = typeof EnvelopeDocumentDecisionTypeId
 
-export class OkEnvelopeAccepted extends S.TaggedClass<OkEnvelopeAccepted>()('OkEnvelopeAccepted', {
-  document: OkEnvelopeSchema,
-}) {
+export class OkEnvelopeAccepted
+  extends S.TaggedClass<OkEnvelopeAccepted, { readonly brand: unique symbol }>()('OkEnvelopeAccepted', {
+    document: OkEnvelopeSchema,
+  })
+{
   readonly [EnvelopeDocumentDecisionTypeId] = EnvelopeDocumentDecisionTypeId
 }
 
-export class UntypedEnvelopeAccepted extends S.TaggedClass<UntypedEnvelopeAccepted>()('UntypedEnvelopeAccepted', {
-  document: UntypedEnvelopeSchema,
-}) {
+export class UntypedEnvelopeAccepted
+  extends S.TaggedClass<UntypedEnvelopeAccepted, { readonly brand: unique symbol }>()('UntypedEnvelopeAccepted', {
+    document: UntypedEnvelopeSchema,
+  })
+{
   readonly [EnvelopeDocumentDecisionTypeId] = EnvelopeDocumentDecisionTypeId
 }
 
-export class EnvelopeDocumentRefused extends S.TaggedError<EnvelopeDocumentRefused>()('EnvelopeDocumentRefused', {
-  issue: S.String,
-}) {
+export class EnvelopeDocumentRefused
+  extends S.TaggedError<EnvelopeDocumentRefused, { readonly brand: unique symbol }>()('EnvelopeDocumentRefused', {
+    issue: S.String,
+  })
+{
   readonly [EnvelopeDocumentDecisionTypeId] = EnvelopeDocumentDecisionTypeId
 }
 

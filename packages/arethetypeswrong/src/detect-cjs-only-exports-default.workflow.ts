@@ -12,23 +12,27 @@ const CjsOnlyExportsDefaultProblemTypeId: unique symbol = Symbol.for(
 )
 type CjsOnlyExportsDefaultProblemTypeId = typeof CjsOnlyExportsDefaultProblemTypeId
 
-export class CjsOnlyExportsDefaultFound extends S.TaggedClass<CjsOnlyExportsDefaultFound>()(
-  'CjsOnlyExportsDefaultFound',
-  {
-    fileName: S.String,
-    pos: S.Finite,
-    end: S.Finite,
-  },
-) {
+export class CjsOnlyExportsDefaultFound
+  extends S.TaggedClass<CjsOnlyExportsDefaultFound, { readonly brand: unique symbol }>()(
+    'CjsOnlyExportsDefaultFound',
+    {
+      fileName: S.String,
+      pos: S.Finite,
+      end: S.Finite,
+    },
+  )
+{
   readonly [CjsOnlyExportsDefaultProblemTypeId] = CjsOnlyExportsDefaultProblemTypeId
 }
 
 export const CjsOnlyExportsDefaultProblems = S.Array(CjsOnlyExportsDefaultFound)
 export type CjsOnlyExportsDefaultProblems = typeof CjsOnlyExportsDefaultProblems.Type
 
-export class DetectCjsOnlyExportsDefaultCommand extends S.Class<DetectCjsOnlyExportsDefaultCommand>(
-  'DetectCjsOnlyExportsDefaultCommand',
-)({ observation: CJSOnlyExportsDefaultObservation }) {
+export class DetectCjsOnlyExportsDefaultCommand
+  extends S.Class<DetectCjsOnlyExportsDefaultCommand, { readonly brand: unique symbol }>(
+    'DetectCjsOnlyExportsDefaultCommand',
+  )({ observation: CJSOnlyExportsDefaultObservation })
+{
   static readonly [Workflow.InstrumentationBrand] = {} as const
 }
 

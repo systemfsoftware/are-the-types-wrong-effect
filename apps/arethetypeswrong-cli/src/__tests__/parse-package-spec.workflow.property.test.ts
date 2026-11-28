@@ -8,11 +8,12 @@ import {
   InvalidPackageName,
   MalformedScope,
   parsePackageSpec,
+  ParsePackageSpecCommand,
 } from '../parse-package-spec.workflow.js'
 
 type PackageSpecKind = 'none' | 'exact' | 'range' | 'tag'
 
-const decisionOf = (target: string) => parsePackageSpec(verdictFor(target))
+const decisionOf = (target: string) => parsePackageSpec(new ParsePackageSpecCommand(verdictFor(target)))
 
 const tagOf = (target: string): string =>
   Result.match(decisionOf(target), {
@@ -170,7 +171,7 @@ const holdsRefusalTarget = (target: string): boolean =>
   Result.match(decisionOf(target), {
     onFailure: (refusal) =>
       Match.value(refusal).pipe(
-        Match.tag('InvalidPackageName', ({ name }) => name.length >= 0),
+        Match.tag('InvalidPackageName', ({ target: refused }) => refused === target),
         Match.tag('MalformedScope', ({ target: refused }) => refused === target),
         Match.tag('IllFormedUnicode', ({ target: refused }) => refused === target),
         Match.exhaustive,

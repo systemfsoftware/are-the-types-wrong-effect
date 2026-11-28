@@ -11,27 +11,31 @@ const InternalResolutionErrorProblemTypeId: unique symbol = Symbol.for(
 )
 type InternalResolutionErrorProblemTypeId = typeof InternalResolutionErrorProblemTypeId
 
-export class InternalResolutionErrorFound extends S.TaggedClass<InternalResolutionErrorFound>()(
-  'InternalResolutionErrorFound',
-  {
-    resolutionOption: ResolutionOptionSchema,
-    fileName: S.String,
-    moduleSpecifier: S.String,
-    pos: S.Finite,
-    end: S.Finite,
-    resolutionMode: S.optional(S.Finite),
-    trace: S.Array(S.String),
-  },
-) {
+export class InternalResolutionErrorFound
+  extends S.TaggedClass<InternalResolutionErrorFound, { readonly brand: unique symbol }>()(
+    'InternalResolutionErrorFound',
+    {
+      resolutionOption: ResolutionOptionSchema,
+      fileName: S.String,
+      moduleSpecifier: S.String,
+      pos: S.Finite,
+      end: S.Finite,
+      resolutionMode: S.optional(S.Finite),
+      trace: S.Array(S.String),
+    },
+  )
+{
   readonly [InternalResolutionErrorProblemTypeId] = InternalResolutionErrorProblemTypeId
 }
 
 export const InternalResolutionErrorProblems = S.Array(InternalResolutionErrorFound)
 export type InternalResolutionErrorProblems = typeof InternalResolutionErrorProblems.Type
 
-export class DetectInternalResolutionErrorCommand extends S.Class<DetectInternalResolutionErrorCommand>(
-  'DetectInternalResolutionErrorCommand',
-)({ observation: InternalResolutionErrorObservation }) {
+export class DetectInternalResolutionErrorCommand
+  extends S.Class<DetectInternalResolutionErrorCommand, { readonly brand: unique symbol }>(
+    'DetectInternalResolutionErrorCommand',
+  )({ observation: InternalResolutionErrorObservation })
+{
   static readonly [Workflow.InstrumentationBrand] = {} as const
 }
 

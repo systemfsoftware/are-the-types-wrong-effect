@@ -55,10 +55,12 @@ const policyOf = (request: RenderPolicyRequest): RenderPolicyAnswer =>
     onSome: (policy): RenderPolicyAnswer => policy,
   })
 
-export class RenderReportCommand extends S.TaggedClass<RenderReportCommand>()('RenderReportCommand', {
-  outcome: RunOutcome,
-  observations: TerminalObservations,
-}) {
+export class RenderReportCommand
+  extends S.TaggedClass<RenderReportCommand, { readonly brand: unique symbol }>()('RenderReportCommand', {
+    outcome: RunOutcome,
+    observations: TerminalObservations,
+  })
+{
   static readonly [Workflow.InstrumentationBrand] = {} as const
 }
 
@@ -234,26 +236,32 @@ const RenderReportDecisionTypeId: unique symbol = Symbol.for(
 )
 type RenderReportDecisionTypeId = typeof RenderReportDecisionTypeId
 
-export class ReportRendered extends S.TaggedClass<ReportRendered>()('ReportRendered', {
-  mode: RenderModeSchema,
-  document: MachineEnvelopeSchema,
-  view: AnalyzedRun,
-}) {
+export class ReportRendered
+  extends S.TaggedClass<ReportRendered, { readonly brand: unique symbol }>()('ReportRendered', {
+    mode: RenderModeSchema,
+    document: MachineEnvelopeSchema,
+    view: AnalyzedRun,
+  })
+{
   readonly [RenderReportDecisionTypeId] = RenderReportDecisionTypeId
 }
 
-export class ReportSuppressed extends S.TaggedClass<ReportSuppressed>()('ReportSuppressed', {
-  mode: RenderModeSchema,
-  document: MachineEnvelopeSchema,
-  view: AnalyzedRun,
-}) {
+export class ReportSuppressed
+  extends S.TaggedClass<ReportSuppressed, { readonly brand: unique symbol }>()('ReportSuppressed', {
+    mode: RenderModeSchema,
+    document: MachineEnvelopeSchema,
+    view: AnalyzedRun,
+  })
+{
   readonly [RenderReportDecisionTypeId] = RenderReportDecisionTypeId
 }
 
-export class FailureRendered extends S.TaggedClass<FailureRendered>()('FailureRendered', {
-  failure: AttwFailureSchema,
-  isTty: S.Boolean,
-}) {
+export class FailureRendered
+  extends S.TaggedClass<FailureRendered, { readonly brand: unique symbol }>()('FailureRendered', {
+    failure: AttwFailureSchema,
+    isTty: S.Boolean,
+  })
+{
   readonly [RenderReportDecisionTypeId] = RenderReportDecisionTypeId
 }
 

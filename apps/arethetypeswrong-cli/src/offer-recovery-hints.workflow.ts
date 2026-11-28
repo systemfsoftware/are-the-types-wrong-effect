@@ -44,42 +44,52 @@ const directoryWithoutPackHint: Hint = {
     'Pass --pack with a directory, an existing .tgz path, or a package name with --from-npm, then rerun the same command.',
 }
 
-export class RunHintsRequest extends S.TaggedClass<RunHintsRequest>()('RunHintsRequest', {
-  document: MachineEnvelopeSchema,
-  mode: RenderModeSchema,
-  isTty: S.Boolean,
-  include: S.Array(S.String),
-  mask: EnvelopeMaskSchema,
-}) {}
+export class RunHintsRequest
+  extends S.TaggedClass<RunHintsRequest, { readonly brand: unique symbol }>()('RunHintsRequest', {
+    document: MachineEnvelopeSchema,
+    mode: RenderModeSchema,
+    isTty: S.Boolean,
+    include: S.Array(S.String),
+    mask: EnvelopeMaskSchema,
+  })
+{}
 
-export class PacklessDirectoryHintsRequest extends S.TaggedClass<PacklessDirectoryHintsRequest>()(
-  'PacklessDirectoryHintsRequest',
-  {},
-) {}
+export class PacklessDirectoryHintsRequest
+  extends S.TaggedClass<PacklessDirectoryHintsRequest, { readonly brand: unique symbol }>()(
+    'PacklessDirectoryHintsRequest',
+    {},
+  )
+{}
 
-export class DecideHintsCommand extends S.TaggedClass<DecideHintsCommand>()('DecideHintsCommand', {
-  request: S.Union([RunHintsRequest, PacklessDirectoryHintsRequest]),
-}) {
+export class DecideHintsCommand
+  extends S.TaggedClass<DecideHintsCommand, { readonly brand: unique symbol }>()('DecideHintsCommand', {
+    request: S.Union([RunHintsRequest, PacklessDirectoryHintsRequest]),
+  })
+{
   static readonly [Workflow.InstrumentationBrand] = {} as const
 }
 
 const HintsDecisionTypeId: unique symbol = Symbol.for('@systemfsoftware/arethetypeswrong-cli/HintsDecision')
 type HintsDecisionTypeId = typeof HintsDecisionTypeId
 
-export class HintsOffered extends S.TaggedClass<HintsOffered>()('HintsOffered', {
+export class HintsOffered extends S.TaggedClass<HintsOffered, { readonly brand: unique symbol }>()('HintsOffered', {
   hints: S.NonEmptyArray(HintSchema),
 }) {
   readonly [HintsDecisionTypeId] = HintsDecisionTypeId
 }
 
-export class NoHintsApplicable extends S.TaggedClass<NoHintsApplicable>()('NoHintsApplicable', {}) {
+export class NoHintsApplicable
+  extends S.TaggedClass<NoHintsApplicable, { readonly brand: unique symbol }>()('NoHintsApplicable', {})
+{
   readonly [HintsDecisionTypeId] = HintsDecisionTypeId
 }
 
-class IncludeTokensRefused extends S.TaggedError<IncludeTokensRefused>()('InvalidPackageSpec', {
-  message: S.String,
-  recovery: S.String,
-}) {
+class IncludeTokensRefused
+  extends S.TaggedError<IncludeTokensRefused, { readonly brand: unique symbol }>()('InvalidPackageSpec', {
+    message: S.String,
+    recovery: S.String,
+  })
+{
   readonly [HintsDecisionTypeId] = HintsDecisionTypeId
 }
 

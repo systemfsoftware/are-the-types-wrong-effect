@@ -14,24 +14,30 @@ const EntrypointResolutionProblemTypeId: unique symbol = Symbol.for(
 )
 type EntrypointResolutionProblemTypeId = typeof EntrypointResolutionProblemTypeId
 
-export class NoResolutionFound extends S.TaggedClass<NoResolutionFound>()('NoResolutionFound', {
-  entrypoint: S.NonEmptyString,
-  resolutionKind: ResolutionKindSchema,
-}) {
+export class NoResolutionFound
+  extends S.TaggedClass<NoResolutionFound, { readonly brand: unique symbol }>()('NoResolutionFound', {
+    entrypoint: S.NonEmptyString,
+    resolutionKind: ResolutionKindSchema,
+  })
+{
   readonly [EntrypointResolutionProblemTypeId] = EntrypointResolutionProblemTypeId
 }
 
-export class UntypedResolutionFound extends S.TaggedClass<UntypedResolutionFound>()('UntypedResolutionFound', {
-  entrypoint: S.NonEmptyString,
-  resolutionKind: ResolutionKindSchema,
-}) {
+export class UntypedResolutionFound
+  extends S.TaggedClass<UntypedResolutionFound, { readonly brand: unique symbol }>()('UntypedResolutionFound', {
+    entrypoint: S.NonEmptyString,
+    resolutionKind: ResolutionKindSchema,
+  })
+{
   readonly [EntrypointResolutionProblemTypeId] = EntrypointResolutionProblemTypeId
 }
 
-export class CjsResolvesToEsmFound extends S.TaggedClass<CjsResolvesToEsmFound>()('CjsResolvesToEsmFound', {
-  entrypoint: S.NonEmptyString,
-  resolutionKind: ResolutionKindSchema,
-}) {
+export class CjsResolvesToEsmFound
+  extends S.TaggedClass<CjsResolvesToEsmFound, { readonly brand: unique symbol }>()('CjsResolvesToEsmFound', {
+    entrypoint: S.NonEmptyString,
+    resolutionKind: ResolutionKindSchema,
+  })
+{
   readonly [EntrypointResolutionProblemTypeId] = EntrypointResolutionProblemTypeId
 }
 
@@ -40,9 +46,11 @@ export const EntrypointResolutionProblems = S.Array(
 )
 export type EntrypointResolutionProblems = typeof EntrypointResolutionProblems.Type
 
-export class DetectEntrypointResolutionCommand extends S.Class<DetectEntrypointResolutionCommand>(
-  'DetectEntrypointResolutionCommand',
-)({ observation: ResolutionObservation }) {
+export class DetectEntrypointResolutionCommand
+  extends S.Class<DetectEntrypointResolutionCommand, { readonly brand: unique symbol }>(
+    'DetectEntrypointResolutionCommand',
+  )({ observation: ResolutionObservation })
+{
   static readonly [Workflow.InstrumentationBrand] = {} as const
 }
 

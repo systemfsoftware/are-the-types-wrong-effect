@@ -12,25 +12,29 @@ const UnexpectedModuleSyntaxProblemTypeId: unique symbol = Symbol.for(
 )
 type UnexpectedModuleSyntaxProblemTypeId = typeof UnexpectedModuleSyntaxProblemTypeId
 
-export class UnexpectedModuleSyntaxFound extends S.TaggedClass<UnexpectedModuleSyntaxFound>()(
-  'UnexpectedModuleSyntaxFound',
-  {
-    fileName: S.String,
-    pos: S.Finite,
-    end: S.Finite,
-    syntax: ModuleKindSyntaxSchema,
-    moduleKind: ModuleKindSchema,
-  },
-) {
+export class UnexpectedModuleSyntaxFound
+  extends S.TaggedClass<UnexpectedModuleSyntaxFound, { readonly brand: unique symbol }>()(
+    'UnexpectedModuleSyntaxFound',
+    {
+      fileName: S.String,
+      pos: S.Finite,
+      end: S.Finite,
+      syntax: ModuleKindSyntaxSchema,
+      moduleKind: ModuleKindSchema,
+    },
+  )
+{
   readonly [UnexpectedModuleSyntaxProblemTypeId] = UnexpectedModuleSyntaxProblemTypeId
 }
 
 export const UnexpectedModuleSyntaxProblems = S.Array(UnexpectedModuleSyntaxFound)
 export type UnexpectedModuleSyntaxProblems = typeof UnexpectedModuleSyntaxProblems.Type
 
-export class DetectUnexpectedModuleSyntaxCommand extends S.Class<DetectUnexpectedModuleSyntaxCommand>(
-  'DetectUnexpectedModuleSyntaxCommand',
-)({ observation: UnexpectedModuleSyntaxObservation }) {
+export class DetectUnexpectedModuleSyntaxCommand
+  extends S.Class<DetectUnexpectedModuleSyntaxCommand, { readonly brand: unique symbol }>(
+    'DetectUnexpectedModuleSyntaxCommand',
+  )({ observation: UnexpectedModuleSyntaxObservation })
+{
   static readonly [Workflow.InstrumentationBrand] = {} as const
 }
 

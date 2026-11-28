@@ -10,55 +10,69 @@ const ModuleKindDisagreementDecisionTypeId: unique symbol = Symbol.for(
 )
 type ModuleKindDisagreementDecisionTypeId = typeof ModuleKindDisagreementDecisionTypeId
 
-export class ModuleKindObservationMissing extends S.TaggedClass<ModuleKindObservationMissing>()(
-  'ModuleKindObservationMissing',
-  {},
-) {}
+export class ModuleKindObservationMissing
+  extends S.TaggedClass<ModuleKindObservationMissing, { readonly brand: unique symbol }>()(
+    'ModuleKindObservationMissing',
+    {},
+  )
+{}
 
-export class ModuleKindObservationComplete extends S.TaggedClass<ModuleKindObservationComplete>()(
-  'ModuleKindObservationComplete',
-  {
+export class ModuleKindObservationComplete
+  extends S.TaggedClass<ModuleKindObservationComplete, { readonly brand: unique symbol }>()(
+    'ModuleKindObservationComplete',
+    {
+      typesFileName: S.String,
+      implementationFileName: S.String,
+      typesModuleKind: ModuleKindSchema,
+      implementationModuleKind: ModuleKindSchema,
+    },
+  )
+{}
+
+export class DetectModuleKindDisagreementCommand
+  extends S.Class<DetectModuleKindDisagreementCommand, { readonly brand: unique symbol }>(
+    'DetectModuleKindDisagreementCommand',
+  )({
+    observation: S.Union([ModuleKindObservationMissing, ModuleKindObservationComplete]),
+  })
+{
+  static readonly [Workflow.InstrumentationBrand] = {} as const
+}
+
+export class FalseEsmDeclared
+  extends S.TaggedClass<FalseEsmDeclared, { readonly brand: unique symbol }>()('FalseEsmDeclared', {
     typesFileName: S.String,
     implementationFileName: S.String,
     typesModuleKind: ModuleKindSchema,
     implementationModuleKind: ModuleKindSchema,
-  },
-) {}
-
-export class DetectModuleKindDisagreementCommand extends S.Class<DetectModuleKindDisagreementCommand>(
-  'DetectModuleKindDisagreementCommand',
-)({
-  observation: S.Union([ModuleKindObservationMissing, ModuleKindObservationComplete]),
-}) {
-  static readonly [Workflow.InstrumentationBrand] = {} as const
-}
-
-export class FalseEsmDeclared extends S.TaggedClass<FalseEsmDeclared>()('FalseEsmDeclared', {
-  typesFileName: S.String,
-  implementationFileName: S.String,
-  typesModuleKind: ModuleKindSchema,
-  implementationModuleKind: ModuleKindSchema,
-}) {
+  })
+{
   readonly [ModuleKindDisagreementDecisionTypeId] = ModuleKindDisagreementDecisionTypeId
 }
 
-export class FalseCjsDeclared extends S.TaggedClass<FalseCjsDeclared>()('FalseCjsDeclared', {
-  typesFileName: S.String,
-  implementationFileName: S.String,
-  typesModuleKind: ModuleKindSchema,
-  implementationModuleKind: ModuleKindSchema,
-}) {
+export class FalseCjsDeclared
+  extends S.TaggedClass<FalseCjsDeclared, { readonly brand: unique symbol }>()('FalseCjsDeclared', {
+    typesFileName: S.String,
+    implementationFileName: S.String,
+    typesModuleKind: ModuleKindSchema,
+    implementationModuleKind: ModuleKindSchema,
+  })
+{
   readonly [ModuleKindDisagreementDecisionTypeId] = ModuleKindDisagreementDecisionTypeId
 }
 
-export class ModuleKindsAgree extends S.TaggedClass<ModuleKindsAgree>()('ModuleKindsAgree', {}) {
+export class ModuleKindsAgree
+  extends S.TaggedClass<ModuleKindsAgree, { readonly brand: unique symbol }>()('ModuleKindsAgree', {})
+{
   readonly [ModuleKindDisagreementDecisionTypeId] = ModuleKindDisagreementDecisionTypeId
 }
 
-export class ModuleKindObservationUnavailable extends S.TaggedError<ModuleKindObservationUnavailable>()(
-  'ModuleKindObservationUnavailable',
-  {},
-) {
+export class ModuleKindObservationUnavailable
+  extends S.TaggedError<ModuleKindObservationUnavailable, { readonly brand: unique symbol }>()(
+    'ModuleKindObservationUnavailable',
+    {},
+  )
+{
   readonly [ModuleKindDisagreementDecisionTypeId] = ModuleKindDisagreementDecisionTypeId
 }
 

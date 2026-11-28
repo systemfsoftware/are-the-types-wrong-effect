@@ -17,7 +17,7 @@ import { packDirectory } from './pack-directory.cell.js'
 import { PackRunner } from './pack-runner.service.js'
 import type { ParsedPackageSpec } from './PackageSpec.schema.js'
 import { verdictFor } from './parse-package-spec.cell.js'
-import { parsePackageSpec } from './parse-package-spec.workflow.js'
+import { parsePackageSpec, ParsePackageSpecCommand } from './parse-package-spec.workflow.js'
 import { readTarballFile } from './read-tarball-file.cell.js'
 import { Registry } from './registry.service.js'
 import { RegistryPayloadOverBudget } from './RegistryError.schema.js'
@@ -114,9 +114,20 @@ const packThenRead = packDirectory.pipe(
   Cell.andThen((packed) =>
     Match.value(packed).pipe(
       Match.tag('DirectoryPacked', (directory) =>
-        readTarballFile.pipe(Cell.mapInput((_packed: DirectoryPacked | PackFailed) => directory))),
-      Match.tag('PackFailed', (failed) =>
-        Cell.succeed<PackCleaned | PackFailed>(failed)),
+        readTarballFile.pipe(
+          Cell.mapInput((_packed: DirectoryPacked | PackFailed) => directory),
+          Cell.map((answer): PackCleaned | PackFailed =>
+            Match.value(answer).pipe(
+              Match.tag(
+                'PackFailed',
+                (failed) => new PackFailed({ message: failed.message, recovery: failed.recovery }),
+              ),
+              Match.tag('PackCleaned', (cleaned) => cleaned),
+              Match.exhaustive,
+            )
+          ),
+        )),
+      Match.tag('PackFailed', (failed) => Cell.succeed<PackCleaned | PackFailed>(failed)),
       Match.exhaustive,
     )
   ),
@@ -131,7 +142,7 @@ const packedAnswerOf = (packed: PackCleaned | PackFailed): AcquiredTarballAnswer
 
 export const acquireTarball = Sandwich.named('acquire.tarball')(
   (request: AcquireTarballRequest) => {
-    const parsed = Result.match(parsePackageSpec(verdictFor(request.target)), {
+    const parsed = Result.match(parsePackageSpec(new ParsePackageSpecCommand(verdictFor(request.target))), {
       onFailure: () => Option.none<ParsedPackageSpec>(),
       onSuccess: (decision) => Option.some(decision.spec),
     })
