@@ -11,11 +11,15 @@ export const ProfileName = S.Literals(['strict', 'node16', 'esm-only'])
  * caller already silenced - the only field the decision reads - so the decision
  * never widens an opaque payload back to a shape it guessed.
  */
-export class ApplyProfileCommand extends S.TaggedClass<ApplyProfileCommand>()('ApplyProfileCommand', {
-  profileName: ProfileName,
-  ignoreResolutions: IgnoredResolution.pipe(S.Array, S.optional),
-}) {}
+export class ApplyProfileCommand
+  extends S.TaggedClass<ApplyProfileCommand, { readonly brand: unique symbol }>()('ApplyProfileCommand', {
+    profileName: ProfileName,
+    ignoreResolutions: IgnoredResolution.pipe(S.Array, S.optional),
+  })
+{}
 
-export class ApplyProfileDecision extends S.TaggedClass<ApplyProfileDecision>()('ApplyProfileDecision', {
-  ignoreResolutions: IgnoredResolution.pipe(S.Array),
-}) {}
+export class ApplyProfileDecision
+  extends S.TaggedClass<ApplyProfileDecision, { readonly brand: unique symbol }>()('ApplyProfileDecision', {
+    ignoreResolutions: IgnoredResolution.pipe(S.Array),
+  })
+{}

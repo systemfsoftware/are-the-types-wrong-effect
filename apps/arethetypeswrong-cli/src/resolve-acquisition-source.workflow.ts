@@ -26,17 +26,21 @@ const AcquisitionSourceDecisionTypeId: unique symbol = Symbol.for(
 )
 type AcquisitionSourceDecisionTypeId = typeof AcquisitionSourceDecisionTypeId
 
-export class InvalidPackageSpec extends S.TaggedError<InvalidPackageSpec>()('InvalidPackageSpec', {
-  message: S.String,
-  recovery: S.String,
-}) {
+export class InvalidPackageSpec
+  extends S.TaggedError<InvalidPackageSpec, { readonly brand: unique symbol }>()('InvalidPackageSpec', {
+    message: S.String,
+    recovery: S.String,
+  })
+{
   readonly [AcquisitionSourceDecisionTypeId] = AcquisitionSourceDecisionTypeId
 }
 
-export class TargetNotPackable extends S.TaggedError<TargetNotPackable>()('TargetNotPackable', {
-  message: S.String,
-  recovery: S.String,
-}) {
+export class TargetNotPackable
+  extends S.TaggedError<TargetNotPackable, { readonly brand: unique symbol }>()('TargetNotPackable', {
+    message: S.String,
+    recovery: S.String,
+  })
+{
   readonly [AcquisitionSourceDecisionTypeId] = AcquisitionSourceDecisionTypeId
 }
 
@@ -123,18 +127,22 @@ const targetNotPackable = (): TargetNotPackable =>
 
 const isBarePackageName = (target: string): boolean => /^[a-z@][^/]*$/.test(target)
 
-export class ResolveAcquisitionSourceCommand extends S.Class<ResolveAcquisitionSourceCommand>(
-  'ResolveAcquisitionSourceCommand',
-)({
-  target: S.String,
-  fromNpm: S.Boolean,
-  pack: S.optional(S.Boolean),
-  parsed: S.Option(ParsedPackageSpecSchema),
-}) {
+export class ResolveAcquisitionSourceCommand
+  extends S.Class<ResolveAcquisitionSourceCommand, { readonly brand: unique symbol }>(
+    'ResolveAcquisitionSourceCommand',
+  )({
+    target: S.String,
+    fromNpm: S.Boolean,
+    pack: S.optional(S.Boolean),
+    parsed: S.Option(ParsedPackageSpecSchema),
+  })
+{
   static readonly [Workflow.InstrumentationBrand] = {} as const
 }
 
-export class PackDirectory extends S.TaggedClass<PackDirectory>()('PackDirectory', {}) {
+export class PackDirectory
+  extends S.TaggedClass<PackDirectory, { readonly brand: unique symbol }>()('PackDirectory', {})
+{
   readonly [AcquisitionSourceDecisionTypeId] = AcquisitionSourceDecisionTypeId
 }
 
@@ -150,13 +158,17 @@ const registrySpecDecision = (
       }),
   })
 
-export class ExistingTarball extends S.TaggedClass<ExistingTarball>()('ExistingTarball', {}) {
+export class ExistingTarball
+  extends S.TaggedClass<ExistingTarball, { readonly brand: unique symbol }>()('ExistingTarball', {})
+{
   readonly [AcquisitionSourceDecisionTypeId] = AcquisitionSourceDecisionTypeId
 }
 
-export class RegistryPackage extends S.TaggedClass<RegistryPackage>()('RegistryPackage', {
-  spec: ParsedPackageSpecSchema,
-}) {
+export class RegistryPackage
+  extends S.TaggedClass<RegistryPackage, { readonly brand: unique symbol }>()('RegistryPackage', {
+    spec: ParsedPackageSpecSchema,
+  })
+{
   readonly [AcquisitionSourceDecisionTypeId] = AcquisitionSourceDecisionTypeId
 }
 

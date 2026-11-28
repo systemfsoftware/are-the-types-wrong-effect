@@ -2,9 +2,9 @@ import { Result } from 'effect'
 import { describe, expect, it } from 'vitest'
 
 import { verdictFor } from '../parse-package-spec.cell.js'
-import { parsePackageSpec } from '../parse-package-spec.workflow.js'
+import { parsePackageSpec, ParsePackageSpecCommand } from '../parse-package-spec.workflow.js'
 
-const decided = (target: string) => parsePackageSpec(verdictFor(target))
+const decided = (target: string) => parsePackageSpec(new ParsePackageSpecCommand(verdictFor(target)))
 
 describe('Package spec refusal boundary', () => {
   it('refuses the empty string as an invalid name', () => {

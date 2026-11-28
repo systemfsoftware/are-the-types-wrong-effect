@@ -19,28 +19,34 @@ const UsageErrorOutcomeDecisionTypeId: unique symbol = Symbol.for(
 
 type UsageErrorOutcomeDecisionTypeId = typeof UsageErrorOutcomeDecisionTypeId
 
-export class SelectUsageErrorOutcomeCommand extends S.TaggedClass<SelectUsageErrorOutcomeCommand>()(
-  'SelectUsageErrorOutcomeCommand',
-  {
-    kind: S.String,
-    message: S.String,
-    isTty: S.Boolean,
-  },
-) {
+export class SelectUsageErrorOutcomeCommand
+  extends S.TaggedClass<SelectUsageErrorOutcomeCommand, { readonly brand: unique symbol }>()(
+    'SelectUsageErrorOutcomeCommand',
+    {
+      kind: S.String,
+      message: S.String,
+      isTty: S.Boolean,
+    },
+  )
+{
   static readonly [Workflow.InstrumentationBrand] = {} as const
 }
 
-export class UsageErrorProseRendered extends S.TaggedClass<UsageErrorProseRendered>()('UsageErrorProseRendered', {
-  document: S.String,
-  exitCode: S.Finite,
-}) {
+export class UsageErrorProseRendered
+  extends S.TaggedClass<UsageErrorProseRendered, { readonly brand: unique symbol }>()('UsageErrorProseRendered', {
+    document: S.String,
+    exitCode: S.Finite,
+  })
+{
   readonly [UsageErrorOutcomeDecisionTypeId] = UsageErrorOutcomeDecisionTypeId
 }
 
-export class UsageErrorDocumentEncoded extends S.TaggedClass<UsageErrorDocumentEncoded>()('UsageErrorDocumentEncoded', {
-  document: S.String,
-  exitCode: S.Finite,
-}) {
+export class UsageErrorDocumentEncoded
+  extends S.TaggedClass<UsageErrorDocumentEncoded, { readonly brand: unique symbol }>()('UsageErrorDocumentEncoded', {
+    document: S.String,
+    exitCode: S.Finite,
+  })
+{
   readonly [UsageErrorOutcomeDecisionTypeId] = UsageErrorOutcomeDecisionTypeId
 }
 

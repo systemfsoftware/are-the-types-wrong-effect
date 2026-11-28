@@ -9,7 +9,7 @@ const ReadEvidenceTypeId: unique symbol = Symbol.for(
 )
 type ReadEvidenceTypeId = typeof ReadEvidenceTypeId
 
-export class TarballRead extends S.TaggedClass<TarballRead>()('TarballRead', {
+export class TarballRead extends S.TaggedClass<TarballRead, { readonly brand: unique symbol }>()('TarballRead', {
   ref: TarballRefSchema,
   bytes: S.Uint8Array,
 }) {
@@ -18,19 +18,21 @@ export class TarballRead extends S.TaggedClass<TarballRead>()('TarballRead', {
 
 export type ReadEvidence = TarballRead
 
-export class PackFailed extends S.TaggedError<PackFailed>()('PackFailed', {
+export class PackFailed extends S.TaggedError<PackFailed, { readonly brand: unique symbol }>()('PackFailed', {
   message: S.String,
   recovery: S.String,
 }) {}
 
-export class ClassifyTarballReadCommand extends S.TaggedClass<ClassifyTarballReadCommand>()(
-  'ClassifyTarballReadCommand',
-  {
-    directory: S.String,
-    tarballPath: S.String,
-    bytes: S.Option(S.Uint8Array),
-  },
-) {
+export class ClassifyTarballReadCommand
+  extends S.TaggedClass<ClassifyTarballReadCommand, { readonly brand: unique symbol }>()(
+    'ClassifyTarballReadCommand',
+    {
+      directory: S.String,
+      tarballPath: S.String,
+      bytes: S.Option(S.Uint8Array),
+    },
+  )
+{
   static readonly [Workflow.InstrumentationBrand] = {} as const
 }
 

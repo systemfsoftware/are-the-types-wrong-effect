@@ -14,31 +14,37 @@ export const TarballRefSchema = S.Struct({
 })
 export type TarballRef = S.Schema.Type<typeof TarballRefSchema>
 
-export class ManifestResolved extends S.TaggedClass<ManifestResolved>()('ManifestResolved', {
-  registryBase: S.String,
-  manifest: RegistryDocument,
-}) {
+export class ManifestResolved
+  extends S.TaggedClass<ManifestResolved, { readonly brand: unique symbol }>()('ManifestResolved', {
+    registryBase: S.String,
+    manifest: RegistryDocument,
+  })
+{
   readonly [AcquisitionEvidenceTypeId] = AcquisitionEvidenceTypeId
 }
 
-export class TarballFetched extends S.TaggedClass<TarballFetched>()('TarballFetched', {
+export class TarballFetched
+  extends S.TaggedClass<TarballFetched, { readonly brand: unique symbol }>()('TarballFetched', {
+    ref: TarballRefSchema,
+    bytes: S.Uint8Array,
+  })
+{
+  readonly [AcquisitionEvidenceTypeId] = AcquisitionEvidenceTypeId
+}
+
+export class PackCleaned extends S.TaggedClass<PackCleaned, { readonly brand: unique symbol }>()('PackCleaned', {
   ref: TarballRefSchema,
   bytes: S.Uint8Array,
 }) {
   readonly [AcquisitionEvidenceTypeId] = AcquisitionEvidenceTypeId
 }
 
-export class PackCleaned extends S.TaggedClass<PackCleaned>()('PackCleaned', {
-  ref: TarballRefSchema,
-  bytes: S.Uint8Array,
-}) {
-  readonly [AcquisitionEvidenceTypeId] = AcquisitionEvidenceTypeId
-}
-
-export class AcquisitionCommandRejected extends S.TaggedError<AcquisitionCommandRejected>()(
-  'AcquisitionCommandRejected',
-  {
-    issue: S.String,
-    cause: S.optional(S.Unknown),
-  },
-) {}
+export class AcquisitionCommandRejected
+  extends S.TaggedError<AcquisitionCommandRejected, { readonly brand: unique symbol }>()(
+    'AcquisitionCommandRejected',
+    {
+      issue: S.String,
+      cause: S.optional(S.Unknown),
+    },
+  )
+{}

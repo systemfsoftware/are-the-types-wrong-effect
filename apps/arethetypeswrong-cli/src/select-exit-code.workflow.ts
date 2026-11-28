@@ -90,19 +90,25 @@ const ExitCodeDecisionTypeId: unique symbol = Symbol.for(
 
 type ExitCodeDecisionTypeId = typeof ExitCodeDecisionTypeId
 
-export class SelectExitCodeCommand extends S.TaggedClass<SelectExitCodeCommand>()('SelectExitCodeCommand', {
-  outcome: RenderOutcome,
-}) {
+export class SelectExitCodeCommand
+  extends S.TaggedClass<SelectExitCodeCommand, { readonly brand: unique symbol }>()('SelectExitCodeCommand', {
+    outcome: RenderOutcome,
+  })
+{
   static readonly [Workflow.InstrumentationBrand] = {} as const
 }
 
-export class ExitCodeDecided extends S.TaggedClass<ExitCodeDecided>()('ExitCodeDecided', {
-  exitCode: S.Finite,
-}) {
+export class ExitCodeDecided
+  extends S.TaggedClass<ExitCodeDecided, { readonly brand: unique symbol }>()('ExitCodeDecided', {
+    exitCode: S.Finite,
+  })
+{
   readonly [ExitCodeDecisionTypeId] = ExitCodeDecisionTypeId
 }
 
-export class ExitCodeRefused extends S.TaggedClass<ExitCodeRefused>()('ExitCodeRefused', {}) {
+export class ExitCodeRefused
+  extends S.TaggedClass<ExitCodeRefused, { readonly brand: unique symbol }>()('ExitCodeRefused', {})
+{
   readonly [ExitCodeDecisionTypeId] = ExitCodeDecisionTypeId
 }
 

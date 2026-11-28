@@ -10,28 +10,36 @@ const SchemaSurfaceDecisionTypeId: unique symbol = Symbol.for(
 )
 type SchemaSurfaceDecisionTypeId = typeof SchemaSurfaceDecisionTypeId
 
-export class RenderSchemaDocumentCommand extends S.Class<RenderSchemaDocumentCommand>(
-  'RenderSchemaDocumentCommand',
-)({
-  version: S.String,
-  target: S.Option(S.String),
-}) {
+export class RenderSchemaDocumentCommand
+  extends S.Class<RenderSchemaDocumentCommand, { readonly brand: unique symbol }>(
+    'RenderSchemaDocumentCommand',
+  )({
+    version: S.String,
+    target: S.Option(S.String),
+  })
+{
   static readonly [Workflow.InstrumentationBrand] = {} as const
 }
 
-export class SchemaRendered extends S.TaggedClass<SchemaRendered>()('SchemaRendered', { version: S.String }) {
+export class SchemaRendered
+  extends S.TaggedClass<SchemaRendered, { readonly brand: unique symbol }>()('SchemaRendered', { version: S.String })
+{
   readonly [SchemaSurfaceDecisionTypeId] = SchemaSurfaceDecisionTypeId
 }
 
-export class SchemaUsageRefused extends S.TaggedClass<SchemaUsageRefused>()('SchemaUsageRefused', {
-  recovery: S.String,
-}) {
+export class SchemaUsageRefused
+  extends S.TaggedClass<SchemaUsageRefused, { readonly brand: unique symbol }>()('SchemaUsageRefused', {
+    recovery: S.String,
+  })
+{
   readonly [SchemaSurfaceDecisionTypeId] = SchemaSurfaceDecisionTypeId
 }
 
-export class SchemaVersionUnusable extends S.TaggedError<SchemaVersionUnusable>()('SchemaVersionUnusable', {
-  version: S.String,
-}) {
+export class SchemaVersionUnusable
+  extends S.TaggedError<SchemaVersionUnusable, { readonly brand: unique symbol }>()('SchemaVersionUnusable', {
+    version: S.String,
+  })
+{
   readonly [SchemaSurfaceDecisionTypeId] = SchemaSurfaceDecisionTypeId
 }
 

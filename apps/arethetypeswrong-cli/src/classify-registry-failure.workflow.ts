@@ -7,58 +7,74 @@ const RegistryFailureDecisionTypeId: unique symbol = Symbol.for(
 )
 type RegistryFailureDecisionTypeId = typeof RegistryFailureDecisionTypeId
 
-export class RegistryStatusObserved extends S.TaggedClass<RegistryStatusObserved>()('RegistryStatusObserved', {
-  status: S.Finite,
-}) {}
+export class RegistryStatusObserved
+  extends S.TaggedClass<RegistryStatusObserved, { readonly brand: unique symbol }>()('RegistryStatusObserved', {
+    status: S.Finite,
+  })
+{}
 
-export class RegistryNoResponseObserved extends S.TaggedClass<RegistryNoResponseObserved>()(
-  'RegistryNoResponseObserved',
-  {},
-) {}
+export class RegistryNoResponseObserved
+  extends S.TaggedClass<RegistryNoResponseObserved, { readonly brand: unique symbol }>()(
+    'RegistryNoResponseObserved',
+    {},
+  )
+{}
 
-export class RegistryUnreadableShapeObserved extends S.TaggedClass<RegistryUnreadableShapeObserved>()(
-  'RegistryUnreadableShapeObserved',
-  {},
-) {}
+export class RegistryUnreadableShapeObserved
+  extends S.TaggedClass<RegistryUnreadableShapeObserved, { readonly brand: unique symbol }>()(
+    'RegistryUnreadableShapeObserved',
+    {},
+  )
+{}
 
 export type RegistryObservation =
   | RegistryStatusObserved
   | RegistryNoResponseObserved
   | RegistryUnreadableShapeObserved
 
-export class ClassifyRegistryFailureCommand extends S.Class<ClassifyRegistryFailureCommand>(
-  'ClassifyRegistryFailureCommand',
-)({
-  observation: S.Union([RegistryStatusObserved, RegistryNoResponseObserved, RegistryUnreadableShapeObserved]),
-}) {
+export class ClassifyRegistryFailureCommand
+  extends S.Class<ClassifyRegistryFailureCommand, { readonly brand: unique symbol }>(
+    'ClassifyRegistryFailureCommand',
+  )({
+    observation: S.Union([RegistryStatusObserved, RegistryNoResponseObserved, RegistryUnreadableShapeObserved]),
+  })
+{
   static readonly [Workflow.InstrumentationBrand] = {} as const
 }
 
-export class RegistryNotFoundDecided extends S.TaggedError<RegistryNotFoundDecided>()('RegistryNotFound', {
-  message: S.String,
-  recovery: S.String,
-}) {
+export class RegistryNotFoundDecided
+  extends S.TaggedError<RegistryNotFoundDecided, { readonly brand: unique symbol }>()('RegistryNotFound', {
+    message: S.String,
+    recovery: S.String,
+  })
+{
   readonly [RegistryFailureDecisionTypeId] = RegistryFailureDecisionTypeId
 }
 
-export class RegistryUnreachableDecided extends S.TaggedError<RegistryUnreachableDecided>()('RegistryUnreachable', {
-  message: S.String,
-  recovery: S.String,
-}) {
+export class RegistryUnreachableDecided
+  extends S.TaggedError<RegistryUnreachableDecided, { readonly brand: unique symbol }>()('RegistryUnreachable', {
+    message: S.String,
+    recovery: S.String,
+  })
+{
   readonly [RegistryFailureDecisionTypeId] = RegistryFailureDecisionTypeId
 }
 
-export class RegistryBadResponseDecided extends S.TaggedError<RegistryBadResponseDecided>()('RegistryBadResponse', {
-  message: S.String,
-  recovery: S.String,
-}) {
+export class RegistryBadResponseDecided
+  extends S.TaggedError<RegistryBadResponseDecided, { readonly brand: unique symbol }>()('RegistryBadResponse', {
+    message: S.String,
+    recovery: S.String,
+  })
+{
   readonly [RegistryFailureDecisionTypeId] = RegistryFailureDecisionTypeId
 }
 
-export class RegistryAnsweredSuccessfully extends S.TaggedError<RegistryAnsweredSuccessfully>()(
-  'RegistryAnsweredSuccessfully',
-  { status: S.Finite },
-) {
+export class RegistryAnsweredSuccessfully
+  extends S.TaggedError<RegistryAnsweredSuccessfully, { readonly brand: unique symbol }>()(
+    'RegistryAnsweredSuccessfully',
+    { status: S.Finite },
+  )
+{
   readonly [RegistryFailureDecisionTypeId] = RegistryFailureDecisionTypeId
 }
 

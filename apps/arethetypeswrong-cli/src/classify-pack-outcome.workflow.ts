@@ -7,29 +7,33 @@ const PackEvidenceTypeId: unique symbol = Symbol.for(
 )
 type PackEvidenceTypeId = typeof PackEvidenceTypeId
 
-export class DirectoryPacked extends S.TaggedClass<DirectoryPacked>()('DirectoryPacked', {
-  directory: S.String,
-  tarballName: S.String,
-  tarballPath: S.String,
-}) {
+export class DirectoryPacked
+  extends S.TaggedClass<DirectoryPacked, { readonly brand: unique symbol }>()('DirectoryPacked', {
+    directory: S.String,
+    tarballName: S.String,
+    tarballPath: S.String,
+  })
+{
   readonly [PackEvidenceTypeId] = PackEvidenceTypeId
 }
 
 export type PackEvidence = DirectoryPacked
 
-export class PackFailed extends S.TaggedError<PackFailed>()('PackFailed', {
+export class PackFailed extends S.TaggedError<PackFailed, { readonly brand: unique symbol }>()('PackFailed', {
   message: S.String,
   recovery: S.String,
 }) {}
 
-export class ClassifyPackOutcomeCommand extends S.TaggedClass<ClassifyPackOutcomeCommand>()(
-  'ClassifyPackOutcomeCommand',
-  {
-    directory: S.String,
-    tarballName: S.Option(S.String),
-    tarballPath: S.Option(S.String),
-  },
-) {
+export class ClassifyPackOutcomeCommand
+  extends S.TaggedClass<ClassifyPackOutcomeCommand, { readonly brand: unique symbol }>()(
+    'ClassifyPackOutcomeCommand',
+    {
+      directory: S.String,
+      tarballName: S.Option(S.String),
+      tarballPath: S.Option(S.String),
+    },
+  )
+{
   static readonly [Workflow.InstrumentationBrand] = {} as const
 }
 
