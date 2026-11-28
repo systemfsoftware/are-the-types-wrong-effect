@@ -17,7 +17,7 @@ export const EnvelopeMaskSchema = S.Struct({
 
 export type EnvelopeMask = S.Schema.Type<typeof EnvelopeMaskSchema>
 
-export class AnalyzedRun extends S.TaggedClass<AnalyzedRun>()('AnalyzedRun', {
+export class AnalyzedRun extends S.TaggedClass<AnalyzedRun, { readonly brand: unique symbol }>()('AnalyzedRun', {
   result: Analysis.PackageReport,
   format: S.String,
   quiet: S.Boolean,
@@ -30,7 +30,7 @@ export class AnalyzedRun extends S.TaggedClass<AnalyzedRun>()('AnalyzedRun', {
   mask: EnvelopeMaskSchema,
 }) {}
 
-export class RenderedRun extends S.TaggedClass<RenderedRun>()('RenderedRun', {
+export class RenderedRun extends S.TaggedClass<RenderedRun, { readonly brand: unique symbol }>()('RenderedRun', {
   result: Analysis.PackageReport,
   format: S.String,
   quiet: S.Boolean,
@@ -45,7 +45,7 @@ export class RenderedRun extends S.TaggedClass<RenderedRun>()('RenderedRun', {
   document: MachineEnvelopeSchema,
 }) {}
 
-export class RefusedRun extends S.TaggedClass<RefusedRun>()('RefusedRun', {
+export class RefusedRun extends S.TaggedClass<RefusedRun, { readonly brand: unique symbol }>()('RefusedRun', {
   failure: AttwFailureSchema,
 }) {}
 

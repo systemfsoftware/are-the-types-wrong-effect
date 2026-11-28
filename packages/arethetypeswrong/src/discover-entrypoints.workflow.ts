@@ -15,24 +15,32 @@ const DiscoverEntrypointsDecisionTypeId: unique symbol = Symbol.for(
 )
 type DiscoverEntrypointsDecisionTypeId = typeof DiscoverEntrypointsDecisionTypeId
 
-export class DiscoveredEntrypoint extends S.TaggedClass<DiscoveredEntrypoint>()('DiscoveredEntrypoint', {
-  subpath: S.NonEmptyString,
-  isWildcard: S.Boolean,
-}) {}
+export class DiscoveredEntrypoint
+  extends S.TaggedClass<DiscoveredEntrypoint, { readonly brand: unique symbol }>()('DiscoveredEntrypoint', {
+    subpath: S.NonEmptyString,
+    isWildcard: S.Boolean,
+  })
+{}
 
-export class EntrypointsDiscovered extends S.TaggedClass<EntrypointsDiscovered>()('EntrypointsDiscovered', {
-  entrypoints: S.Array(DiscoveredEntrypoint),
-}) {
+export class EntrypointsDiscovered
+  extends S.TaggedClass<EntrypointsDiscovered, { readonly brand: unique symbol }>()('EntrypointsDiscovered', {
+    entrypoints: S.Array(DiscoveredEntrypoint),
+  })
+{
   readonly [DiscoverEntrypointsDecisionTypeId] = DiscoverEntrypointsDecisionTypeId
 }
 
-export class ProxiesDiscovered extends S.TaggedClass<ProxiesDiscovered>()('ProxiesDiscovered', {
-  proxies: S.Array(S.String),
-}) {
+export class ProxiesDiscovered
+  extends S.TaggedClass<ProxiesDiscovered, { readonly brand: unique symbol }>()('ProxiesDiscovered', {
+    proxies: S.Array(S.String),
+  })
+{
   readonly [DiscoverEntrypointsDecisionTypeId] = DiscoverEntrypointsDecisionTypeId
 }
 
-export class EntrypointsNotDeclared extends S.TaggedClass<EntrypointsNotDeclared>()('EntrypointsNotDeclared', {}) {
+export class EntrypointsNotDeclared
+  extends S.TaggedClass<EntrypointsNotDeclared, { readonly brand: unique symbol }>()('EntrypointsNotDeclared', {})
+{
   readonly [DiscoverEntrypointsDecisionTypeId] = DiscoverEntrypointsDecisionTypeId
 }
 
@@ -58,16 +66,18 @@ export const ObservedPackageJson = S.Struct({
 })
 export type ObservedPackageJson = typeof ObservedPackageJson.Type
 
-export class DiscoverEntrypoints extends S.Class<DiscoverEntrypoints>('DiscoverEntrypoints')({
-  packageName: S.NonEmptyString,
-  manifest: PackageManifest,
-  entrypoints: S.Array(S.String).pipe(S.NullOr),
-  include: S.Array(S.String),
-  exclude: S.Array(S.String),
-  legacy: S.Boolean,
-  declaredFiles: S.Array(ObservedDeclaredFile),
-  packageJsonFiles: S.Array(ObservedPackageJson),
-}) {
+export class DiscoverEntrypoints
+  extends S.Class<DiscoverEntrypoints, { readonly brand: unique symbol }>('DiscoverEntrypoints')({
+    packageName: S.NonEmptyString,
+    manifest: PackageManifest,
+    entrypoints: S.Array(S.String).pipe(S.NullOr),
+    include: S.Array(S.String),
+    exclude: S.Array(S.String),
+    legacy: S.Boolean,
+    declaredFiles: S.Array(ObservedDeclaredFile),
+    packageJsonFiles: S.Array(ObservedPackageJson),
+  })
+{
   static readonly [Workflow.InstrumentationBrand] = {} as const
 }
 

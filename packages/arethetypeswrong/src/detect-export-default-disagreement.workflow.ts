@@ -18,23 +18,27 @@ const ExportDefaultDisagreementProblemTypeId: unique symbol = Symbol.for(
 )
 type ExportDefaultDisagreementProblemTypeId = typeof ExportDefaultDisagreementProblemTypeId
 
-export class FalseExportDefaultFound extends S.TaggedClass<FalseExportDefaultFound>()(
-  'FalseExportDefaultFound',
-  {
-    typesFileName: ResolvedFileName,
-    implementationFileName: ResolvedFileName,
-  },
-) {
+export class FalseExportDefaultFound
+  extends S.TaggedClass<FalseExportDefaultFound, { readonly brand: unique symbol }>()(
+    'FalseExportDefaultFound',
+    {
+      typesFileName: ResolvedFileName,
+      implementationFileName: ResolvedFileName,
+    },
+  )
+{
   readonly [ExportDefaultDisagreementProblemTypeId] = ExportDefaultDisagreementProblemTypeId
 }
 
-export class MissingExportEqualsFound extends S.TaggedClass<MissingExportEqualsFound>()(
-  'MissingExportEqualsFound',
-  {
-    typesFileName: ResolvedFileName,
-    implementationFileName: ResolvedFileName,
-  },
-) {
+export class MissingExportEqualsFound
+  extends S.TaggedClass<MissingExportEqualsFound, { readonly brand: unique symbol }>()(
+    'MissingExportEqualsFound',
+    {
+      typesFileName: ResolvedFileName,
+      implementationFileName: ResolvedFileName,
+    },
+  )
+{
   readonly [ExportDefaultDisagreementProblemTypeId] = ExportDefaultDisagreementProblemTypeId
 }
 
@@ -45,9 +49,11 @@ export type ExportDefaultDisagreementProblems = typeof ExportDefaultDisagreement
 
 export type ExportDefaultDisagreementProblem = FalseExportDefaultFound | MissingExportEqualsFound
 
-export class DetectExportDefaultDisagreementCommand extends S.Class<DetectExportDefaultDisagreementCommand>(
-  'DetectExportDefaultDisagreementCommand',
-)({ observation: ExportDefaultDisagreementObservation }) {
+export class DetectExportDefaultDisagreementCommand
+  extends S.Class<DetectExportDefaultDisagreementCommand, { readonly brand: unique symbol }>(
+    'DetectExportDefaultDisagreementCommand',
+  )({ observation: ExportDefaultDisagreementObservation })
+{
   static readonly [Workflow.InstrumentationBrand] = {} as const
 }
 

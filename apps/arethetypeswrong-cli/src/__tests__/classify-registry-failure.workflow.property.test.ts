@@ -6,12 +6,19 @@ import {
   classifyRegistryFailure,
   ClassifyRegistryFailureCommand,
   RegistryAnsweredSuccessfully,
+  type RegistryFailureDecision,
   RegistryNoResponseObserved,
   type RegistryObservation,
   RegistryStatusObserved,
   RegistryUnreadableShapeObserved,
 } from '../classify-registry-failure.workflow.js'
-import { type AttwFailure, FailureDocumentJson } from '../Failure.schema.js'
+import {
+  type AttwFailure,
+  FailureDocumentJson,
+  RegistryBadResponse,
+  RegistryNotFound,
+  RegistryUnreachable,
+} from '../Failure.schema.js'
 import { failureOutcome } from '../render-report.cell.js'
 
 type StatusClass = 'notFound' | 'answered' | 'badResponse'
@@ -37,10 +44,21 @@ const authoredStatusClass = (status: number): StatusClass => {
 const classificationOf = (observation: RegistryObservation) =>
   classifyRegistryFailure(new ClassifyRegistryFailureCommand({ observation }))
 
+const attwFailureOf = (decided: RegistryFailureDecision): AttwFailure =>
+  Match.value(decided).pipe(
+    Match.tag('RegistryNotFound', (refused) =>
+      new RegistryNotFound({ message: refused.message, recovery: refused.recovery })),
+    Match.tag('RegistryUnreachable', (refused) =>
+      new RegistryUnreachable({ message: refused.message, recovery: refused.recovery })),
+    Match.tag('RegistryBadResponse', (refused) =>
+      new RegistryBadResponse({ message: refused.message, recovery: refused.recovery })),
+    Match.exhaustive,
+  )
+
 const decidedFailureOf = (observation: RegistryObservation): Option.Option<AttwFailure> =>
   Result.match(classificationOf(observation), {
     onFailure: () => Option.none(),
-    onSuccess: (decided) => Option.some(decided),
+    onSuccess: (decided) => Option.some(attwFailureOf(decided)),
   })
 
 const statusOf = (observation: RegistryObservation): Option.Option<number> =>
@@ -89,11 +107,9 @@ const rawCause: Arbitrary.Arbitrary<string> = Arbitrary.schema(
 type RawStatusObservation = RegistryStatusObserved & { readonly cause: string }
 
 const rawStatusObservation: Arbitrary.Arbitrary<RawStatusObservation> = Arbitrary.all([statusRange, rawCause]).pipe(
-  Arbitrary.map(([status, cause]): RawStatusObservation => ({
-    _tag: 'RegistryStatusObserved',
-    status,
-    cause,
-  })),
+  Arbitrary.map(([status, cause]): RawStatusObservation =>
+    Object.assign(new RegistryStatusObserved({ status }), { cause })
+  ),
 )
 
 const authoredNotFoundMessage = 'The registry has no package or version matching that target.'
@@ -209,13 +225,15 @@ it.prop(
 it.prop('∀observation_RawCause_≠Decided', [rawStatusObservation], ([raw]) => {
   const cause = raw.cause
   return Match.value(classificationOf(raw)).pipe(
-    Match.tag('Success', ({ success: decided }) =>
-      cause.length > 0 &&
-      !decided.message.includes(cause) &&
-      !decided.recovery.includes(cause) &&
-      !debugJson(decided).includes(cause) &&
-      !failureOutcome(decided, { isTty: false }).document.includes(cause) &&
-      !failureOutcome(decided, { isTty: true }).document.includes(cause)),
+    Match.tag('Success', ({ success: decided }) => {
+      const failure = attwFailureOf(decided)
+      return cause.length > 0 &&
+        !decided.message.includes(cause) &&
+        !decided.recovery.includes(cause) &&
+        !debugJson(failure).includes(cause) &&
+        !failureOutcome(failure, { isTty: false }).document.includes(cause) &&
+        !failureOutcome(failure, { isTty: true }).document.includes(cause)
+    }),
     Match.tag('Failure', ({ failure: answered }) => cause.length > 0 && !debugJson(answered).includes(cause)),
     Match.exhaustive,
   )

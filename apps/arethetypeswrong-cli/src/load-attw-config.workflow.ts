@@ -29,36 +29,46 @@ const AttwConfigDecisionTypeId: unique symbol = Symbol.for(
 )
 type AttwConfigDecisionTypeId = typeof AttwConfigDecisionTypeId
 
-export class ConfigInvalid extends S.TaggedError<ConfigInvalid>()('ConfigInvalid', {
+export class ConfigInvalid extends S.TaggedError<ConfigInvalid, { readonly brand: unique symbol }>()('ConfigInvalid', {
   message: S.String,
   recovery: S.String,
 }) {
   readonly [AttwConfigDecisionTypeId] = AttwConfigDecisionTypeId
 }
 
-export class AttwConfigTextCommand extends S.TaggedClass<AttwConfigTextCommand>()('AttwConfigTextCommand', {
-  text: S.String,
-  filePath: S.String,
-}) {}
+export class AttwConfigTextCommand
+  extends S.TaggedClass<AttwConfigTextCommand, { readonly brand: unique symbol }>()('AttwConfigTextCommand', {
+    text: S.String,
+    filePath: S.String,
+  })
+{}
 
-export class AttwConfigFileAbsentCommand extends S.TaggedClass<AttwConfigFileAbsentCommand>()(
-  'AttwConfigFileAbsentCommand',
-  { filePath: S.String },
-) {}
+export class AttwConfigFileAbsentCommand
+  extends S.TaggedClass<AttwConfigFileAbsentCommand, { readonly brand: unique symbol }>()(
+    'AttwConfigFileAbsentCommand',
+    { filePath: S.String },
+  )
+{}
 
-export class LoadAttwConfigCommand extends S.TaggedClass<LoadAttwConfigCommand>()('LoadAttwConfigCommand', {
-  request: S.Union([AttwConfigTextCommand, AttwConfigFileAbsentCommand]),
-}) {
+export class LoadAttwConfigCommand
+  extends S.TaggedClass<LoadAttwConfigCommand, { readonly brand: unique symbol }>()('LoadAttwConfigCommand', {
+    request: S.Union([AttwConfigTextCommand, AttwConfigFileAbsentCommand]),
+  })
+{
   static readonly [Workflow.InstrumentationBrand] = {} as const
 }
 
-export class AttwConfigLoaded extends S.TaggedClass<AttwConfigLoaded>()('AttwConfigLoaded', {
-  config: AttwConfigSchema,
-}) {
+export class AttwConfigLoaded
+  extends S.TaggedClass<AttwConfigLoaded, { readonly brand: unique symbol }>()('AttwConfigLoaded', {
+    config: AttwConfigSchema,
+  })
+{
   readonly [AttwConfigDecisionTypeId] = AttwConfigDecisionTypeId
 }
 
-export class AttwConfigAbsent extends S.TaggedClass<AttwConfigAbsent>()('AttwConfigAbsent', {}) {
+export class AttwConfigAbsent
+  extends S.TaggedClass<AttwConfigAbsent, { readonly brand: unique symbol }>()('AttwConfigAbsent', {})
+{
   readonly [AttwConfigDecisionTypeId] = AttwConfigDecisionTypeId
 }
 

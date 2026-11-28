@@ -14,19 +14,21 @@ const NamedExportsProblemTypeId: unique symbol = Symbol.for(
 )
 type NamedExportsProblemTypeId = typeof NamedExportsProblemTypeId
 
-export class NamedExportsFound extends S.TaggedClass<NamedExportsFound>()('NamedExportsFound', {
-  typesFileName: ResolvedFileName,
-  implementationFileName: ResolvedFileName,
-  isMissingAllNamed: S.Boolean,
-  missing: S.Array(S.String),
-}) {
+export class NamedExportsFound
+  extends S.TaggedClass<NamedExportsFound, { readonly brand: unique symbol }>()('NamedExportsFound', {
+    typesFileName: ResolvedFileName,
+    implementationFileName: ResolvedFileName,
+    isMissingAllNamed: S.Boolean,
+    missing: S.Array(S.String),
+  })
+{
   readonly [NamedExportsProblemTypeId] = NamedExportsProblemTypeId
 }
 
 export const NamedExportsProblems = S.Array(NamedExportsFound)
 export type NamedExportsProblems = typeof NamedExportsProblems.Type
 
-export class DetectNamedExportsCommand extends S.Class<DetectNamedExportsCommand>(
+export class DetectNamedExportsCommand extends S.Class<DetectNamedExportsCommand, { readonly brand: unique symbol }>(
   'DetectNamedExportsCommand',
 )({ observation: NamedExportsObservation }) {
   static readonly [Workflow.InstrumentationBrand] = {} as const
