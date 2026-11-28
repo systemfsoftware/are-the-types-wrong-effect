@@ -29,7 +29,7 @@
     "lint": "turbo --concurrency=${TURBO_CONCURRENCY:-50%} lint",
     "mutation": "turbo --concurrency=${TURBO_CONCURRENCY:-50%} mutation",
     "precommit": "pnpm exec lint-staged --no-revert --config .lintstagedrc.js",
-    "prepare": "husky && effect-tsgo patch --oxlint --no-typescript --skip-missing",
+    "prepare": "husky && effect-tsgo patch --oxlint --no-typescript",
     "test": "turbo --concurrency=${TURBO_CONCURRENCY:-50%} test",
     "test:e2e": "turbo --concurrency=${TURBO_CONCURRENCY:-50%} test:e2e",
     "typecheck": "turbo --concurrency=${TURBO_CONCURRENCY:-50%} --continue typecheck typecheck:node",
