@@ -19,9 +19,12 @@
       url = "github:Scrumplex/importPnpmLock.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # bwrap-sandboxed dprint on Linux, from the org cache. No nixpkgs follows,
+    # so the cached build is used rather than rebuilt against this flake's nixpkgs.
+    dprint.url = "github:systemfsoftware/dprint";
   };
 
-  outputs = { self, nixpkgs, comment-checker, importPnpmLock, pnpm-release-management }:
+  outputs = { self, nixpkgs, comment-checker, importPnpmLock, pnpm-release-management, dprint }:
     let
       systems = [ "x86_64-linux" "aarch64-linux" ];
       forEachSystem = fn: nixpkgs.lib.genAttrs systems (system: fn nixpkgs.legacyPackages.${system});
@@ -30,7 +33,6 @@
       packages = forEachSystem (pkgs:
         let
           pkgs' = pkgs.extend importPnpmLock.overlays.default;
-          dprint = pkgs.callPackage ./nix/dprint.nix { };
           cc = comment-checker.packages.${pkgs.system}.comment-checker;
           comment-checker-bwrap = pkgs.callPackage ./nix/comment-checker-bwrap.nix { comment-checker = cc; };
           attw = pkgs'.callPackage ./nix/attw.nix { };
@@ -42,7 +44,7 @@
             pname = "are-the-types-wrong";
             pnpm = pkgs.pnpm_11;
           };
-        in workspace // { inherit dprint attw comment-checker-bwrap; comment-checker = cc; default = dprint; });
+        in workspace // { inherit attw comment-checker-bwrap; comment-checker = cc; });
 
       # pnpm is not a nixpkgs package here: `packageManager` pins pnpm@11.25.0
       # and corepack resolves exactly that version. The shim gives the release
@@ -52,7 +54,7 @@
       devShells = forEachSystem (pkgs: {
         default = pkgs.mkShell {
           packages = [
-            self.packages.${pkgs.stdenv.hostPlatform.system}.dprint
+            dprint.packages.${pkgs.stdenv.hostPlatform.system}.default
             self.packages.${pkgs.stdenv.hostPlatform.system}.comment-checker-bwrap
             pkgs.nodejs_24
             pkgs.deno

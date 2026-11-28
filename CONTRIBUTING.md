@@ -6,6 +6,7 @@ Contributions are welcome. Follow these instructions to set up the development e
 
 - [Node.js](https://nodejs.org/) `>=24`
 - [pnpm](https://pnpm.io/) `>=10.21.0`
+- [Nix](https://nixos.org/) with flakes. `nix develop` (or direnv) puts a sandboxed `dprint` from the `systemfsoftware/dprint` flake on `PATH`. Outside the dev shell, `dprint` is not found and `pnpm format` / `pnpm format:check` fail.
 
 ## Setup
 

@@ -28,6 +28,8 @@ Starter template for TypeScript / Effect libraries and tools.
 | `START-3` | All test suites pass                                | `pnpm test`         |
 | `START-4` | CI passes on the pushed head; not run locally       | CI: `pnpm check:ci` |
 
+`dprint` comes from the dev shell (`nix develop`, the `systemfsoftware/dprint` flake input); scripts and hooks call bare `dprint` from `PATH`. There is no wrapper.
+
 The publishable CLI lives under `apps/`; `packages/` holds the published engine
 and the private recipes fixture. `turbo.json` mirrors both roots' `dist/**` as
 build outputs — verify with `pnpm gate:dist`.
