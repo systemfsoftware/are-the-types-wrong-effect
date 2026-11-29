@@ -1,5 +1,26 @@
 {
   "nodes": {
+    "bend": {
+      "inputs": {
+        "nixpkgs": [
+          "pnpm-release-management",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794682988,
+        "narHash": "sha256-9x/0tizq1exCQxTec4xMDOj1biv5b2R6kWIi73P87zM=",
+        "owner": "bendlang",
+        "repo": "bend",
+        "rev": "f0cf0a7c573145501981c44d9c33e326185f008e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "bendlang",
+        "repo": "bend",
+        "type": "github"
+      }
+    },
     "comment-checker": {
       "inputs": {
         "nixpkgs": [
@@ -179,6 +200,7 @@
     },
     "pnpm-release-management_2": {
       "inputs": {
+        "bend": "bend",
         "comment-checker": [
           "comment-checker"
         ],
@@ -190,11 +212,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794361130,
-        "narHash": "sha256-YrdXTri/aHIDNU+jqoj8h1gox7Jai/nL1yvq0Va+C0k=",
+        "lastModified": 1795646507,
+        "narHash": "sha256-/jz5CBNgIq/6T79IojqGGv6BsfImutnRDlmgWfqt3jo=",
         "owner": "systemfsoftware",
         "repo": "pnpm-release-management",
-        "rev": "5bfdef9c9b63a7f5d1d305f92a96158b80fb6b1e",
+        "rev": "5f6b803bf9b33fda2fa47d6ccb75b2c2d00b2845",
         "type": "github"
       },
       "original": {
