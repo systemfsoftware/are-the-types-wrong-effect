@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   release:
-    uses: systemfsoftware/pnpm-release-management/.github/workflows/release.yml@7c976f10f0233a671caa340c5b20f9c2acaab433
+    uses: systemfsoftware/pnpm-release-management/.github/workflows/release.yml@9b27e3e37298e8531edaee60416a9e06964d7e47
     with:
       ci-workflow: ci.yml
     permissions:
