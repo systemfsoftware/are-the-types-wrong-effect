@@ -4,6 +4,7 @@ queue_rules:
   - name: subtree
     merge_method: merge
     queue_conditions:
+      - check-success = harness / review-gate
       - 'commits[*].commit_message ~= (?ms)\A(?=.*^git-subtree-dir: \S+$)(?=.*^git-subtree-split: [0-9a-f]{40}$)'
       - -linear-history
       - check-success = checks / check
@@ -15,6 +16,7 @@ queue_rules:
   - name: default
     # Checked on the PR itself before it enters the queue.
     queue_conditions:
+      - check-success = harness / review-gate
       - check-success = checks / check
       - or:
           - check-success = lint PR commits
