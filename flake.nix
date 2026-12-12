@@ -34,7 +34,6 @@
         let
           pkgs' = pkgs.extend importPnpmLock.overlays.default;
           cc = comment-checker.packages.${pkgs.system}.comment-checker;
-          comment-checker-bwrap = pkgs.callPackage ./nix/comment-checker-bwrap.nix { comment-checker = cc; };
           attw = pkgs'.callPackage ./nix/attw.nix { };
           # `workspace-tarballs` and one `<package>` output per public member.
           # The builder requires `packageManager` to pin exactly this pnpm.
@@ -44,7 +43,7 @@
             pname = "are-the-types-wrong";
             pnpm = pkgs.pnpm_11;
           };
-        in workspace // { inherit attw comment-checker-bwrap; comment-checker = cc; });
+        in workspace // { inherit attw; comment-checker = cc; });
 
       # pnpm is not a nixpkgs package here: `packageManager` pins pnpm@11.25.0
       # and corepack resolves exactly that version. The shim gives the release
@@ -55,7 +54,7 @@
         default = pkgs.mkShell {
           packages = [
             dprint.packages.${pkgs.stdenv.hostPlatform.system}.default
-            self.packages.${pkgs.stdenv.hostPlatform.system}.comment-checker-bwrap
+            self.packages.${pkgs.stdenv.hostPlatform.system}.comment-checker
             pkgs.nodejs_26
             pkgs.deno
             pkgs.process-compose
