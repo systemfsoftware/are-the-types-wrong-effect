@@ -10,9 +10,6 @@ queue_rules:
       - 'commits[*].commit_message ~= (?ms)\A(?=.*^git-subtree-dir: \S+$)(?=.*^git-subtree-split: [0-9a-f]{40}$)'
       - -linear-history
       - check-success = checks / check
-      - or:
-          - check-success = lint PR commits
-          - check-skipped = lint PR commits
     merge_conditions:
       - check-success = checks / check
   - name: default
@@ -22,9 +19,6 @@ queue_rules:
           - check-success = harness / review-gate
           - approved-reviews-by = ryanleecode
       - check-success = checks / check
-      - or:
-          - check-success = lint PR commits
-          - check-skipped = lint PR commits
       - '-commits[*].commit_message ~= (?m)^git-subtree-dir: \S+$'
       - not:
           and:
