@@ -1,6 +1,6 @@
 {
   "name": "@systemfsoftware/arethetypeswrong",
-  "version": "8.0.0",
+  "version": "9.0.0",
   "description": "TypeScript package type-checking engine for auditing npm package entry points, module kinds, and export bindings",
   "author": "Ryan Lee <drdgvhbh@gmail.com>",
   "license": "Apache-2.0",
