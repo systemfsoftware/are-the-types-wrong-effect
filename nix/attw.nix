@@ -10,7 +10,7 @@
   lib,
   stdenvNoCC,
   nodejs_26,
-  pnpm_11,
+  pnpm_12,
   importPnpmLock,
   iplConfigHook,
   makeWrapper,
@@ -55,7 +55,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     nodejs_26
-    pnpm_11
+    pnpm_12
     iplConfigHook
     makeWrapper
   ];
