@@ -41,15 +41,10 @@
             inherit pkgs;
             src = self;
             pname = "are-the-types-wrong";
-            pnpm = pkgs.pnpm_11;
+            pnpm = pkgs.pnpm_12;
           };
         in workspace // { inherit attw; comment-checker = cc; });
 
-      # pnpm is not a nixpkgs package here: `packageManager` pins pnpm@11.25.0
-      # and corepack resolves exactly that version. The shim gives the release
-      # plan a `pnpm` on PATH (`nix develop` runs this hook). The
-      # `workspace-tarballs` build runs the pnpm_11 nixpkgs provides, which
-      # `packageManager` must name exactly (evaluation fails otherwise).
       devShells = forEachSystem (pkgs: {
         default = pkgs.mkShell {
           packages = [
@@ -58,12 +53,8 @@
             pkgs.nodejs_26
             pkgs.deno
             pkgs.process-compose
+            pkgs.pnpm_12
           ];
-          shellHook = ''
-            mkdir -p "$HOME/.cache/corepack-shims"
-            corepack enable pnpm --install-directory "$HOME/.cache/corepack-shims"
-            export PATH="$HOME/.cache/corepack-shims:$PATH"
-          '';
         };
       });
     };
