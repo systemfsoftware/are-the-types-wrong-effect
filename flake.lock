@@ -53,11 +53,11 @@
         "tool-sandbox": "tool-sandbox_3"
       },
       "locked": {
-        "lastModified": 1797179977,
-        "narHash": "sha256-x7yBq6jrLIT0PZEv4XylCeoFtAJrUEweUk8dxQSRHz4=",
+        "lastModified": 1797305014,
+        "narHash": "sha256-JNxSHyQsGU/WW/NfDFPO846TWzWs4/WT43RIECotoUc=",
         "owner": "systemfsoftware",
         "repo": "comment-checker",
-        "rev": "d787de335297cf3052171171f28bfea79a2d250d",
+        "rev": "b91fc3fa26c8999ac4d83f7e7ce6746d78870374",
         "type": "github"
       },
       "original": {
