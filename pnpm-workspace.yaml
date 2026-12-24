@@ -56,6 +56,9 @@ catalogMode: prefer
 catalogs:
   attw:
     typescript: ^6.0.3
+versioning:
+  changelog:
+    storage: repository
 packages:
   - apps/*
   - packages/*
