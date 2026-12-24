@@ -9,9 +9,10 @@
   "branch": "changeset-release/main",
   "changesetDir": ".changeset",
   "changelogDir": ".changeset/changelogs",
-  // changesets versioning: the two public packages carry independent versions,
-  // bumped per package from the pending intents.
-  "versioning": { "strategy": "changesets" },
+  // pnpm plans and writes versions. A push to `beta` releases prereleases.
+  "versioning": {},
+  // Released with tags and GitHub Releases, never published to npm.
+  "privatePackages": ["@systemfsoftware/arethetypeswrong", "@systemfsoftware/arethetypeswrong-cli"],
   // turbo gate: the root turbo.json makes turbo the source of change evidence,
   // and the paths gate refuses a repository that holds one. The shared
   // changeset-check workflow fetches the Turbo binary the lockfile pins, so it

@@ -41,6 +41,7 @@
             inherit pkgs;
             src = self;
             pname = "are-the-types-wrong";
+            members = [ "@systemfsoftware/arethetypeswrong" "@systemfsoftware/arethetypeswrong-cli" ];
             pnpm = pkgs.pnpm_12;
           };
         in workspace // { inherit attw; comment-checker = cc; });
