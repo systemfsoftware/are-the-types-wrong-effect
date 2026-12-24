@@ -45,7 +45,7 @@ jobs:
             fi
           done
           exit "$missing"
-      - uses: cachix/install-nix-action@91f6a0f59e94dfb2cfed0f4000f36a68ead1d20c
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c
         with:
           extra_nix_config: |
             extra-substituters = ${{ env.NIX_CACHE_URL }}
