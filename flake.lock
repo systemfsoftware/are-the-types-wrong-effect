@@ -93,11 +93,11 @@
         "tool-sandbox": "tool-sandbox_4"
       },
       "locked": {
-        "lastModified": 1797209142,
-        "narHash": "sha256-hWMWWwMtmBw2VP/Gn31JAc7pthIbFUWyfG3DLPjwKtY=",
+        "lastModified": 1797305023,
+        "narHash": "sha256-NleSDWHvGZ5IkVXhFkfzFlvXKRuo8h9ovnOM+4xCq+A=",
         "owner": "systemfsoftware",
         "repo": "dprint",
-        "rev": "3dac8fdad07a5d9acee28d0ddc50502e1a275cff",
+        "rev": "06b20bf38677b5b0b2212cd3a5025b77df483cc0",
         "type": "github"
       },
       "original": {
