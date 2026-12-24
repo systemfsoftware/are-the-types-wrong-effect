@@ -1,7 +1,7 @@
 import { NodeFileSystem, NodePath } from '@effect/platform-node'
 import { it } from '@effect/vitest'
 import { Cause, Effect, Layer, Match, Result } from 'effect'
-import * as Spawner from 'effect/unstable/process/ChildProcessSpawner'
+import * as Spawner from 'effect/process/ChildProcessSpawner'
 import { describe, expect } from 'vitest'
 
 import * as NpmPackRunner from '../src/drivers/npm-pack-runner.js'

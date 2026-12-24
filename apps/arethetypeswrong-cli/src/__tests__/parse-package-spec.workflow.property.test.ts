@@ -1,6 +1,6 @@
 import { it } from '@effect/vitest'
 import { Array, Match, Option, Result, Schema } from 'effect'
-import { Arbitrary } from 'effect/unstable/arbitrary'
+import * as Arbitrary from 'effect/Arbitrary'
 
 import { verdictFor } from '../parse-package-spec.cell.js'
 import {

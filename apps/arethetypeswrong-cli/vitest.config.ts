@@ -56,7 +56,7 @@ export default defineConfig({
       conditions: [...defaultServerConditions, sourceCondition],
     },
   },
-  plugins: [inlineSchemaTests()],
+  plugins: [inlineSchemaTests({ shards: 2 })],
   test: {
     ...sharedConfig.test,
     include: ['src/**/*.test.ts', 'tests/**/*.integration.test.ts'],

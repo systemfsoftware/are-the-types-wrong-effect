@@ -1,6 +1,6 @@
 import { it } from '@effect/vitest'
 import { Match, Predicate, Result, Schema } from 'effect'
-import { Arbitrary } from 'effect/unstable/arbitrary'
+import * as Arbitrary from 'effect/Arbitrary'
 
 import {
   type AttwConfig,

@@ -9,18 +9,18 @@ catalog:
   "@commitlint/cli": ^21.2.4
   "@commitlint/config-conventional": ^21.2.4
   "@commitlint/types": ^21.2.3
-  "@effect/platform-node": 4.0.0-rc.116
-  "@effect/platform-node-shared": 4.0.0-rc.116
+  "@effect/platform-node": ~4.2.1
+  "@effect/platform-node-shared": ~4.2.1
   "@effect/tsgo": ^0.70.0
-  "@effect/vitest": 4.0.0-rc.116
+  "@effect/vitest": ~4.2.1
   "@loaderkit/resolve": ^1.0.6
   "@microsoft/api-extractor": ^7.59.1
   "@systemfsoftware/arethetypeswrong-cli": ^4.2.0
   "@systemfsoftware/effect-cell-types": ^10.1.0
   "@systemfsoftware/effect-gherkin-spec": ^4.3.0
   "@systemfsoftware/effect-memfs": ^3.1.0
-  "@systemfsoftware/effect-schema-law": 2.3.0
-  "@systemfsoftware/effect-schema-vite": ^2.2.2
+  "@systemfsoftware/effect-schema-law": ^6.3.0
+  "@systemfsoftware/effect-schema-vite": ^4.0.1
   "@systemfsoftware/npm-package": ^0.4.0
   "@systemfsoftware/oxlint-config-recommended": ^2.0.1
   "@systemfsoftware/stryker-ignorer-effect-schema-declarations": ^0.1.1
@@ -33,10 +33,10 @@ catalog:
   "@types/node": ^26.6.10
   "@types/semver": ^7.8.0
   "@types/validate-npm-package-name": ^4.0.2
-  "@vitest/coverage-v8": ^5.0.1
-  "@vitest/snapshot": ^5.0.1
+  "@vitest/coverage-v8": ^5.1.2
+  "@vitest/snapshot": ^5.1.2
   cjs-module-lexer: ^2.2.1
-  effect: 4.0.0-rc.116
+  effect: ~4.2.1
   fast-check: ^4.10.0
   husky: ^9.1.7
   lint-staged: ^17.5.1
@@ -51,7 +51,7 @@ catalog:
   validate-npm-package-name: ^8.0.0
   vite: ^8.2.2
   vite-tsconfig-paths: ^6.1.1
-  vitest: ^5.0.1
+  vitest: ^5.1.2
 catalogMode: prefer
 catalogs:
   attw:
@@ -64,19 +64,20 @@ packages:
   - packages/*
   - packages/arethetypeswrong/*
 overrides:
-  effect: 4.0.0-rc.116
-  "@effect/platform-node": 4.0.0-rc.116
-  "@effect/platform-node-shared": 4.0.0-rc.116
-  "@effect/vitest": 4.0.0-rc.116
+  effect: ~4.2.1
+  "@effect/platform-node": ~4.2.1
+  "@effect/platform-node-shared": ~4.2.1
+  "@effect/vitest": ~4.2.1
 # Three days (minutes); the same in every systemfsoftware repo, so producer and consumer gates agree.
 minimumReleaseAge: 4320
 minimumReleaseAgeExclude:
   - "@systemfsoftware/effect-cell-types@10.1.0"
   - "@systemfsoftware/effect-gherkin-spec@4.3.0"
   - "@systemfsoftware/effect-memfs@3.1.0"
-  - "@systemfsoftware/effect-schema-law@2.3.0"
-  - "@systemfsoftware/effect-schema-recursion-budget@1.0.0"
-  - "@systemfsoftware/effect-schema-vite@2.2.2"
+  - "@systemfsoftware/effect-schema-discovery@2.1.8"
+  - "@systemfsoftware/effect-schema-law@6.3.1"
+  - "@systemfsoftware/effect-schema-recursion-budget@2.0.14"
+  - "@systemfsoftware/effect-schema-vite@4.0.2"
   - "@systemfsoftware/effect-spec-runtime@0.1.0"
   - "@systemfsoftware/npm-package@0.4.0"
   - "@systemfsoftware/oxlint-config-cell-architecture@1.0.2"

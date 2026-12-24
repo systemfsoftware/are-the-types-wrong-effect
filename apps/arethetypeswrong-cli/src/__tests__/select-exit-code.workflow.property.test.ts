@@ -7,7 +7,7 @@ import {
   ProblemSchema,
 } from '@systemfsoftware/arethetypeswrong'
 import { Match, Result, Schema } from 'effect'
-import { Arbitrary } from 'effect/unstable/arbitrary'
+import * as Arbitrary from 'effect/Arbitrary'
 
 import type { MachineEnvelope } from '../decode-envelope-document.workflow.js'
 import {

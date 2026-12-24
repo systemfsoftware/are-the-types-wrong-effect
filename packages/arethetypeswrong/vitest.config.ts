@@ -51,12 +51,12 @@ export default defineConfig({
       conditions: [...defaultServerConditions, sourceCondition],
     },
   },
-  plugins: [inlineSchemaTests()],
+  plugins: [inlineSchemaTests({ shards: 2 })],
   test: {
     ...sharedConfig.test,
     include: [
       'tests/**/*.test.ts',
-      'src/schema-laws.test.ts',
+      'src/schema-laws.generated/*.test.ts',
       'src/__tests__/*.workflow.property.test.ts',
       'src/__tests__/*.refusal.test.ts',
     ],

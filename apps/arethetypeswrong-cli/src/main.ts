@@ -41,4 +41,6 @@ const live = Layer.mergeAll(
 
 const main = runCli(process.argv.slice(2), { version: cliVersion })
 
-runMain(main.pipe(Effect.withLogSpan('attw'), Effect.provide(live)))
+const program = main.pipe(Effect.withLogSpan('attw'), Effect.provide(live))
+
+runMain(program)

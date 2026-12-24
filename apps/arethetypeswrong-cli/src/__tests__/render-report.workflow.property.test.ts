@@ -1,7 +1,7 @@
 import { it } from '@effect/vitest'
 import { Analysis, type Problem, type ProblemKind, ProblemSchema } from '@systemfsoftware/arethetypeswrong'
 import { Match, Result, Schema } from 'effect'
-import { Arbitrary } from 'effect/unstable/arbitrary'
+import * as Arbitrary from 'effect/Arbitrary'
 
 import {
   type MachineEnvelope,

@@ -1,7 +1,7 @@
 import { it } from '@effect/vitest'
 import { Equal, Result } from 'effect'
+import * as Arbitrary from 'effect/Arbitrary'
 import * as Match from 'effect/Match'
-import { Arbitrary } from 'effect/unstable/arbitrary'
 
 import { detectNamedExports, DetectNamedExportsCommand } from '../detect-named-exports.workflow.js'
 import { type NamedExportsObservation } from '../Observation.schema.js'

@@ -11,5 +11,6 @@ temp/
 .mcp.json
 .turbo/
 .direnv/
+schema-laws.generated/
 result
 result-*

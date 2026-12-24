@@ -1,8 +1,8 @@
 import { it } from '@effect/vitest'
 import { Result } from 'effect'
+import * as Arbitrary from 'effect/Arbitrary'
 import * as Match from 'effect/Match'
 import * as S from 'effect/Schema'
-import { Arbitrary } from 'effect/unstable/arbitrary'
 
 import { ModuleKindObservation as ModuleKindObservationSchema } from '../../tests/__fixtures__/module-kind-observation.schema.js'
 import {

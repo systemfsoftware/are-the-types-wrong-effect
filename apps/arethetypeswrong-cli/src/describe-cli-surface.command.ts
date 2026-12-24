@@ -1,7 +1,7 @@
 import { Effect, Match, Option, Result } from 'effect'
+import * as Command from 'effect/cli/Command'
 import * as JsonSchema from 'effect/JsonSchema'
 import * as S from 'effect/Schema'
-import * as Command from 'effect/unstable/cli/Command'
 
 import { cliVersion } from './cli-version.js'
 import { CliInputSchema } from './CliInput.schema.js'

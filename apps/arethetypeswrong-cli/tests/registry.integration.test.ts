@@ -1,9 +1,9 @@
 import { NodeHttpClient, NodeHttpServer } from '@effect/platform-node'
 import { Gherkin, Given, it, layer, makeFeature, Then, When } from '@systemfsoftware/effect-gherkin-spec'
 import { Effect, Layer, Match, Predicate } from 'effect'
-import * as HttpRouter from 'effect/unstable/http/HttpRouter'
-import * as HttpServer from 'effect/unstable/http/HttpServer'
-import * as HttpServerResponse from 'effect/unstable/http/HttpServerResponse'
+import * as HttpRouter from 'effect/http/HttpRouter'
+import * as HttpServer from 'effect/http/HttpServer'
+import * as HttpServerResponse from 'effect/http/HttpServerResponse'
 import { expect } from 'vitest'
 
 import * as HttpRegistry from '../src/drivers/http-registry.js'

@@ -1,7 +1,7 @@
 import { it } from '@effect/vitest'
 import { Result } from 'effect'
+import * as Arbitrary from 'effect/Arbitrary'
 import * as Match from 'effect/Match'
-import { Arbitrary } from 'effect/unstable/arbitrary'
 
 import { ConditionalExportsScript } from '../../tests/__fixtures__/conditional-exports.schema.js'
 import {
