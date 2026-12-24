@@ -8,6 +8,11 @@
   intents:
     - agent-first-cli
     - bright-spoons-invite
+"@systemfsoftware/arethetypeswrong-cli@4.4.0":
+  dir: apps/arethetypeswrong-cli
+  intents:
+    - fruity-kids-flash
+    - gentle-corners-sip
 "@systemfsoftware/arethetypeswrong@7.0.1":
   dir: packages/arethetypeswrong
   intents:
@@ -16,3 +21,9 @@
   dir: packages/arethetypeswrong
   intents:
     - agent-first-cli
+"@systemfsoftware/arethetypeswrong@9.0.0":
+  dir: packages/arethetypeswrong
+  intents:
+    - gentle-corners-sip
+    - pnpm-versioning
+    - wicked-buses-smile
