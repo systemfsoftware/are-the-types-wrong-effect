@@ -1,11 +1,13 @@
 [[repos]]
 name = "constitution"
+worktree_checkout = true
 url = "https://github.com/systemfsoftware/constitution"
 description = "Shared engineering constitution: pure-core / imperative-shell design law"
 branch = "main"
 
 [[repos]]
 name = "worktrunk-scripts"
+worktree_checkout = true
 url = "https://github.com/systemfsoftware/worktrunk-scripts"
 description = "Deno worktree hooks for worktrunk automating environment setup, warm-copy indexing, and path isolation"
 branch = "main"
