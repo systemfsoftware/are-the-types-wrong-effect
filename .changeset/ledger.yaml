@@ -13,6 +13,14 @@
   intents:
     - fruity-kids-flash
     - gentle-corners-sip
+"@systemfsoftware/arethetypeswrong-cli@5.0.0":
+  dir: apps/arethetypeswrong-cli
+  intents:
+    - require-node-26
+"@systemfsoftware/arethetypeswrong@10.0.0":
+  dir: packages/arethetypeswrong
+  intents:
+    - require-node-26
 "@systemfsoftware/arethetypeswrong@7.0.1":
   dir: packages/arethetypeswrong
   intents:
